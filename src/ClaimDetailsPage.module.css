@@ -1,0 +1,766 @@
+.page {
+  min-height: calc(100vh - 70px);
+  background: #f8fafc;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1300px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 36px 0 60px;
+  display: grid;
+  gap: 24px;
+}
+
+.stateCard,
+.heroCard,
+.metricCard,
+.reasonCard,
+.panel,
+.backButton,
+.secondaryButton,
+.primaryButton {
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stateCard,
+.heroCard,
+.reasonCard,
+.panel {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.stateCard {
+  margin-top: 32px;
+  padding: 40px;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stateCard h1 {
+  margin: 0 0 16px;
+  font-size: 2.5rem;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.stateCard p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.backButton,
+.secondaryButton,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.backButton,
+.secondaryButton {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.primaryButton {
+  background: #1e40af;
+  color: #ffffff;
+  border-color: #1e40af;
+}
+
+.backButton,
+.secondaryButton {
+  cursor: pointer;
+}
+
+.backButton:hover,
+.secondaryButton:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.primaryButton:hover {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.heroCard {
+  padding: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.kicker {
+  margin: 0 0 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.2;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.mutedLine {
+  margin: 18px 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.heroBadges {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+
+.statusPill,
+.decisionPill,
+.tracePill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.statusCompleted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.decisionApproved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.statusProcessing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.decisionReview {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.statusPending {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.statusActionRequired {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.decisionNeutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.decisionPartial {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.decisionRejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.statusNeutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.metricCard {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.metricCard:hover {
+  background: #eff6ff;
+  border-color: #1e40af;
+}
+
+.metricCard span {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.metricCard strong {
+  color: #0f172a;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.reasonCard {
+  padding: 22px 26px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.reasonCard svg {
+  color: #1e40af;
+  margin-top: 4px;
+  font-size: 1.75rem !important;
+}
+
+.reasonCard p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.reasonCard strong {
+  color: #0f172a;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.panel {
+  padding: 30px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.panelHeader svg {
+  color: #1e40af;
+  font-size: 1.75rem !important;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.definitionGrid,
+.factGrid {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.definitionGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.definitionGrid div,
+.factCard {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  transition: all 0.2s ease;
+}
+
+.definitionGrid div:hover,
+.factCard:hover {
+  background: #f1f5f9;
+}
+
+.definitionGrid dt,
+.factCard dt {
+  color: #64748b;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.definitionGrid dd,
+.factCard dd {
+  margin: 0;
+  color: #0f172a;
+  line-height: 1.7;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.timeline,
+.documentGrid,
+.summaryGrid {
+  display: grid;
+  gap: 18px;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.timelineDot {
+  width: 14px;
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: #1e40af;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.timelineBody {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  transition: all 0.2s ease;
+}
+
+.timelineBody:hover {
+  background: #f1f5f9;
+}
+
+.timelineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.timelineHeader h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.timelineDate {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.documentCard {
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.documentCard:hover {
+  border-color: #cbd5e1;
+}
+
+.documentCard summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.documentCard summary:hover {
+  background: #f8fafc;
+}
+
+.documentCard summary::-webkit-details-marker {
+  display: none;
+}
+
+.documentCard summary strong {
+  display: block;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.documentCard summary span {
+  display: block;
+  color: #64748b;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.documentSummaryMeta {
+  display: grid;
+  justify-items: end;
+  color: #64748b;
+  font-size: 0.88rem;
+  gap: 6px;
+}
+
+.documentContent {
+  border-top: 1px solid #e2e8f0;
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 20px;
+  background: #f8fafc;
+}
+
+.documentContent h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.codeBlock {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 18px;
+  overflow: auto;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.summaryGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.summaryGrid div {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.summaryGrid div:hover {
+  background: #f1f5f9;
+}
+
+.summaryGrid span {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.summaryGrid strong {
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.emptyText {
+  color: #64748b;
+  padding: 16px 4px;
+  font-size: 1rem;
+}
+
+.footerActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .contentGrid,
+  .summaryGrid,
+  .definitionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCard {
+    flex-direction: column;
+  }
+
+  .heroBadges {
+    justify-items: start;
+    flex-direction: row;
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    width: min(100% - 32px, 1300px);
+    padding-top: 28px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 24px, 1300px);
+    padding-top: 20px;
+  }
+
+  .topBar,
+  .footerActions,
+  .timelineHeader,
+  .documentCard summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .documentSummaryMeta {
+    justify-items: start;
+  }
+
+  .heroCard,
+  .panel,
+  .reasonCard,
+  .stateCard {
+    padding: 24px;
+  }
+
+  .backButton,
+  .secondaryButton,
+  .primaryButton {
+    width: 100%;
+  }
+}
+
+/* Action Required Banner Styles */
+.actionRequiredBanner {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 2px solid #fb923c;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.15);
+  animation: slideUp 0.4s ease-out;
+}
+
+.bannerIcon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fb923c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+.bannerIcon svg {
+  color: #ffffff;
+  font-size: 2rem !important;
+}
+
+.bannerContent {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+}
+
+.bannerContent h2 {
+  margin: 0;
+  color: #9a3412;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.bannerSubtitle {
+  margin: 0;
+  color: #9a3412;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bannerMessage {
+  margin: 0;
+  color: #7c2d12;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  border: 1px solid #fdba74;
+}
+
+.issuesList {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #fdba74;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.issuesList h3 {
+  margin: 0 0 12px;
+  color: #9a3412;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.issuesList ul {
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.issuesList li {
+  color: #7c2d12;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.issuesList li strong {
+  color: #9a3412;
+  font-weight: 700;
+}
+
+.bannerActions {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.uploadButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 8px;
+  background: #ea580c;
+  color: #ffffff;
+  border: 2px solid #ea580c;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+.uploadButton:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+}
+
+.uploadButton svg {
+  font-size: 1.5rem !important;
+}
+
+.bannerHelp {
+  margin: 0;
+  color: #9a3412;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  border-left: 3px solid #fb923c;
+}
+
+@media (max-width: 768px) {
+  .actionRequiredBanner {
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .bannerIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .bannerIcon svg {
+    font-size: 1.75rem !important;
+  }
+
+  .bannerContent h2 {
+    font-size: 1.5rem;
+  }
+}

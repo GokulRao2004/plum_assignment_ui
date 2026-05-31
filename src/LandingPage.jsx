@@ -110,9 +110,14 @@ const LandingPage = () => {
         <p className={styles.ctaText}>
           Get started in minutes. Our simple form guides you through every step.
         </p>
-        <Link to="/submit-claim" className={styles.ctaButtonSecondary}>
-          Get Started Now
-        </Link>
+        <div className={styles.ctaActions}>
+          <Link to="/submit-claim" className={styles.ctaButtonSecondary}>
+            Get Started Now
+          </Link>
+          <Link to="/claims" className={styles.ctaButtonSecondaryAlt}>
+            View Claims
+          </Link>
+        </div>
       </section>
 
       {/* Footer */}

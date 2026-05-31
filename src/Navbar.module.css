@@ -1,0 +1,150 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.brand:hover {
+  color: #1e40af;
+}
+
+.brandIcon {
+  font-size: 2rem !important;
+  color: #1e40af;
+}
+
+.brandText {
+  color: #0f172a;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.navLink.active {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
+.navIcon {
+  font-size: 1.25rem !important;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ctaButton {
+  padding: 0.75rem 1.5rem;
+  background: #1e40af;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.ctaButton:hover {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .container {
+    padding: 0 1.5rem;
+    gap: 1rem;
+  }
+
+  .navLinks {
+    gap: 0.25rem;
+  }
+
+  .navLink span {
+    display: none;
+  }
+
+  .navLink {
+    padding: 0.75rem;
+  }
+
+  .brandText {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    height: 60px;
+    padding: 0 1rem;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .brandIcon {
+    font-size: 1.75rem !important;
+  }
+
+  .navActions {
+    display: none;
+  }
+
+  .navLinks {
+    gap: 0.5rem;
+  }
+}

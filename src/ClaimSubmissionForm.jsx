@@ -32,6 +32,7 @@ const RELATIONSHIPS = ['SELF', 'SPOUSE', 'CHILD', 'PARENT'];
 const ClaimSubmissionForm = () => {
   const [formFields, setFormFields] = useState({
     member_id: '',
+    policy_id: '',
     patient_name: '',
     relationship: '',
     claim_type: '',
@@ -76,7 +77,7 @@ const ClaimSubmissionForm = () => {
   };
 
   const validateForm = () => {
-    const required = ['member_id', 'claim_type', 'treatment_date', 'submission_date', 'claimed_amount', 'hospital_name'];
+    const required = ['member_id', 'policy_id', 'claim_type', 'treatment_date', 'submission_date', 'claimed_amount', 'hospital_name'];
     for (const field of required) {
       if (!formFields[field]) {
         setErrorMessage(`Please fill in the required field: ${field.replace('_', ' ')}`);
@@ -107,6 +108,7 @@ const ClaimSubmissionForm = () => {
       
       // Append text fields
       formData.append('member_id', formFields.member_id);
+      formData.append('policy_id', formFields.policy_id);
       if (formFields.patient_name) formData.append('patient_name', formFields.patient_name);
       if (formFields.relationship) formData.append('relationship', formFields.relationship);
       formData.append('claim_type', formFields.claim_type);
@@ -137,8 +139,10 @@ const ClaimSubmissionForm = () => {
       
       // Reset form except member_id
       const memberId = formFields.member_id;
+      const policyId = formFields.policy_id;
       setFormFields({
         member_id: memberId,
+        policy_id: policyId,
         patient_name: '',
         relationship: '',
         claim_type: '',
@@ -197,6 +201,18 @@ const ClaimSubmissionForm = () => {
                 id="member_id"
                 name="member_id"
                 value={formFields.member_id}
+                onChange={handleFieldChange}
+                required
+              />
+            </div>
+
+            <div className={styles.fieldRow}>
+              <label htmlFor="policy_id">Policy ID *</label>
+              <input
+                type="text"
+                id="policy_id"
+                name="policy_id"
+                value={formFields.policy_id}
                 onChange={handleFieldChange}
                 required
               />

@@ -1,0 +1,526 @@
+.page {
+  min-height: calc(100vh - 70px);
+  background: #f8fafc;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1300px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 60px;
+}
+
+.heroCard,
+.toolbar,
+.claimCard,
+.loadingCard,
+.errorCard,
+.emptyState {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.heroCard {
+  border-radius: 12px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: 32px;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kicker {
+  margin: 0 0 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.2;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 20px 0 0;
+  max-width: 65ch;
+  color: #64748b;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.primaryButton {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+.secondaryButton {
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.primaryButton:hover {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.secondaryButton:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.heroStatCard {
+  border-radius: 12px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.heroStatCard:hover {
+  background: #eff6ff;
+  border-color: #1e40af;
+}
+
+.heroStatCard svg {
+  color: #1e40af;
+  font-size: 2rem !important;
+}
+
+.heroStatCard span {
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.heroStatCard strong {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.toolbar {
+  margin-top: 24px;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 20px;
+  min-height: 58px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.searchBox:focus-within {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.searchBox svg {
+  color: #64748b;
+  font-size: 1.5rem !important;
+}
+
+.searchBox input {
+  border: 0;
+  outline: none;
+  width: 100%;
+  font-size: 1.05rem;
+  background: transparent;
+  color: #0f172a;
+}
+
+.searchBox input::placeholder {
+  color: #94a3b8;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filterButton {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.filterButton:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.filterButtonActive {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.filterButtonActive:hover {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.claimGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.claimCard {
+  border-radius: 12px;
+  padding: 28px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.2s ease;
+}
+
+.claimCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #1e40af;
+}
+
+.claimCardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.claimId {
+  margin: 0 0 8px;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.claimCard h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.claimMeta {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.badgeStack {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.statusPill,
+.decisionPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.statusCompleted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.decisionApproved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.statusProcessing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.decisionReview {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.statusPending {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.statusActionRequired {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.decisionNeutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.decisionPartial {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.decisionRejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.statusNeutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.claimHighlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.claimHighlights div {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.claimHighlights span {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.claimHighlights strong {
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.reason {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.footerChip svg {
+  font-size: 1.1rem !important;
+  color: #1e40af;
+}
+
+.loadingCard,
+.errorCard,
+.emptyState {
+  margin-top: 24px;
+  border-radius: 12px;
+  padding: 36px;
+}
+
+.loadingCard,
+.errorCard {
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.emptyState svg {
+  font-size: 4rem !important;
+  color: #1e40af;
+}
+
+.emptyState h2 {
+  color: #0f172a;
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.emptyState p {
+  color: #64748b;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .heroCard {
+    grid-template-columns: 1fr;
+  }
+
+  .heroStats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .claimGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    width: min(100% - 32px, 1300px);
+    padding-top: 28px;
+  }
+
+  .heroCard {
+    padding: 28px;
+  }
+
+  .heroStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .claimCardHeader {
+    flex-direction: column;
+  }
+
+  .badgeStack {
+    justify-items: start;
+    flex-direction: row;
+    display: flex;
+  }
+
+  .claimHighlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 24px, 1300px);
+    padding-top: 20px;
+  }
+
+  .heroCard {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}

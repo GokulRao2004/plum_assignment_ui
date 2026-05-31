@@ -1,14 +1,17 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import LandingPage from './LandingPage';
+import Navbar from './Navbar';
 import ClaimSubmissionForm from './ClaimSubmissionForm';
-// import './App.css';
+import ClaimsDashboard from './ClaimsDashboard';
+import ClaimDetailsPage from './ClaimDetailsPage';
 
 function App() {
   return (
     <Router>
+      <Navbar />
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<ClaimsDashboard />} />
         <Route path="/submit-claim" element={<ClaimSubmissionForm />} />
+        <Route path="/claims/:claimId" element={<ClaimDetailsPage />} />
       </Routes>
     </Router>
   );
